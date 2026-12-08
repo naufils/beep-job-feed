@@ -6,6 +6,9 @@ A mobile-first job discovery application and Python data-processing API built to
 
 `jobfeed/feed.py` cleans, deduplicates, and filters `data/jobs.json` (325 job records, including 25 tracking-URL duplicates and mixed city casing/aliases) into a structured fresher-only feed sorted newest first. A FastAPI backend exposes the search logic over HTTP (`GET /jobs`), and a React + Vite frontend provides a clean, mobile-first discovery interface.
 
+- **Repository:** https://github.com/naufils/beep-job-feed
+- **Live Frontend (GitHub Pages):** https://naufils.github.io/beep-job-feed/
+
 ## Tech Stack
 
 - **Backend:** Python 3, FastAPI, Uvicorn, Pytest, HTTPX
