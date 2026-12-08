@@ -19,7 +19,15 @@ export function JobSkeletonList({ count = 4 }) {
   );
 }
 
-export function EmptyState({ city, query, track, fresherOnly, onReset }) {
+export function EmptyState({
+  city,
+  query,
+  track,
+  fresherOnly,
+  suggestions = [],
+  onApplySuggestion,
+  onReset,
+}) {
   const parts = [];
   if (city) parts.push(`in ${city}`);
   if (track) parts.push(`under ${track.replace("-", " / ")}`);
@@ -38,8 +46,27 @@ export function EmptyState({ city, query, track, fresherOnly, onReset }) {
           <path d="m16.5 16.5 4 4" strokeLinecap="round" />
         </svg>
       </div>
-      <h2 className="state-title">No matching jobs right now</h2>
+      <h2 className="state-title">No exact matches right now</h2>
       <p className="state-text">{detail}</p>
+
+      {suggestions.length > 0 && (
+        <div className="empty-suggestions">
+          <span className="empty-suggestions-label">Try broadening your view:</span>
+          <div className="empty-suggestions-list">
+            {suggestions.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onApplySuggestion(item.patch)}
+                className="suggestion-pill"
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       <button type="button" onClick={onReset} className="btn-ink-md">
         Clear all filters
       </button>
@@ -47,13 +74,30 @@ export function EmptyState({ city, query, track, fresherOnly, onReset }) {
   );
 }
 
-export function ErrorState({ message, onRetry }) {
+export function ErrorState({ message, isOffline = false, onRetry }) {
   return (
     <div className="state-box state-error" role="alert">
-      <h2 className="state-title">Could not load job feed</h2>
-      <p className="state-text">{message || "Something went wrong while fetching verified jobs."}</p>
+      <h2 className="state-title">
+        {isOffline ? "You appear to be offline" : "Could not load job feed"}
+      </h2>
+      <p className="state-text">
+        {isOffline
+          ? "Check your internet connection and retry to fetch the latest openings."
+          : message || "Something went wrong while fetching verified jobs."}
+      </p>
       <button type="button" onClick={onRetry} className="btn-secondary-md">
         Try loading again
+      </button>
+    </div>
+  );
+}
+
+export function OfflineBanner({ onRetry }) {
+  return (
+    <div className="offline-banner" role="status">
+      <span>You’re offline. Showing previously loaded opportunities.</span>
+      <button type="button" onClick={onRetry} className="offline-retry">
+        Refresh
       </button>
     </div>
   );

@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { getSimilarJobs } from "../lib/feed";
 import { CompanyAvatar } from "./BrandMark";
-import { formatPostedDate, getExperienceTone } from "./JobCard";
+import { formatActivityStatus, formatPostedDate, getExperienceTone, JobCard } from "./JobCard";
 
 function getDisplayHost(url) {
   try {
@@ -10,9 +11,32 @@ function getDisplayHost(url) {
   }
 }
 
-export function JobDetailView({ job, onBack, onApply }) {
+function isSafeHttpUrl(url) {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+export function JobDetailView({
+  job,
+  allJobs,
+  isSaved,
+  activityStatus,
+  savedMap,
+  activityMap,
+  onToggleSave,
+  onSelectJob,
+  onBack,
+  onApply,
+}) {
+  const [shareState, setShareState] = useState("idle");
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
+    setShareState("idle");
   }, [job?.id]);
 
   useEffect(() => {
@@ -25,9 +49,39 @@ export function JobDetailView({ job, onBack, onApply }) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onBack]);
 
+  const similarJobs = useMemo(
+    () => getSimilarJobs(job, allJobs, 3),
+    [job, allJobs]
+  );
+
   const formattedDate = formatPostedDate(job.posted_on);
   const expTone = getExperienceTone(job.experience);
   const officialHost = getDisplayHost(job.url);
+  const hasValidUrl = isSafeHttpUrl(job.url);
+  const statusLabel = formatActivityStatus(activityStatus);
+
+  async function handleShare() {
+    const shareUrl = window.location.href;
+    const shareData = {
+      title: `${job.title} at ${job.company}`,
+      text: `Check out ${job.title} (${job.city}) at ${job.company} via Beep.`,
+      url: shareUrl,
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        setShareState("shared");
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+        setShareState("copied");
+      }
+    } catch {
+      // User dismissed share sheet or clipboard unavailable
+    }
+
+    window.setTimeout(() => setShareState("idle"), 2000);
+  }
 
   return (
     <div className="detail-shell">
@@ -37,14 +91,43 @@ export function JobDetailView({ job, onBack, onApply }) {
             <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
               <path d="M11.5 4.5 6.5 9l5 4.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <span>Back to feed</span>
+            <span>Back</span>
           </button>
 
-          {job.source_ats && (
-            <span className="verified-pill">
-              Official {job.source_ats} listing
-            </span>
-          )}
+          <div className="detail-topbar-actions">
+            <button
+              type="button"
+              onClick={handleShare}
+              className="btn-ghost-sm"
+              aria-label={`Share ${job.title}`}
+            >
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.7" width="15" height="15" aria-hidden="true">
+                <circle cx="13.5" cy="4" r="2" />
+                <circle cx="4.5" cy="9" r="2" />
+                <circle cx="13.5" cy="14" r="2" />
+                <path d="m6.3 8 5.4-3m-5.4 5 5.4 3" />
+              </svg>
+              <span>
+                {shareState === "copied"
+                  ? "Link copied"
+                  : shareState === "shared"
+                  ? "Shared"
+                  : "Share"}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onToggleSave(job)}
+              aria-pressed={isSaved}
+              className={`btn-ghost-sm${isSaved ? " is-saved-btn" : ""}`}
+            >
+              <svg viewBox="0 0 20 20" fill={isSaved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.7" width="15" height="15" aria-hidden="true">
+                <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h7A1.5 1.5 0 0 1 15 4.5v12.2l-5-3-5 3V4.5Z" strokeLinejoin="round" />
+              </svg>
+              <span>{isSaved ? "Saved" : "Save"}</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -76,22 +159,28 @@ export function JobDetailView({ job, onBack, onApply }) {
             {job.experience && (
               <span className={`exp-badge ${expTone}`}>{job.experience}</span>
             )}
+            {job.work_mode && <span className="meta-badge">{job.work_mode}</span>}
             {job.job_type && <span className="meta-badge">{job.job_type}</span>}
+            {statusLabel && (
+              <span className={`activity-pill status-${activityStatus}`}>{statusLabel}</span>
+            )}
           </div>
         </header>
 
         <section className="detail-facts-grid" aria-label="Role summary">
           <div className="fact-cell">
-            <span className="fact-label">Location</span>
+            <span className="fact-label">Official location</span>
             <strong className="fact-value">{job.location_raw || job.city || "Not specified"}</strong>
           </div>
           <div className="fact-cell">
-            <span className="fact-label">Experience</span>
+            <span className="fact-label">Experience eligibility</span>
             <strong className="fact-value">{job.experience || "Not specified"}</strong>
           </div>
           <div className="fact-cell">
-            <span className="fact-label">Department</span>
-            <strong className="fact-value">{job.department || "General"}</strong>
+            <span className="fact-label">Work arrangement</span>
+            <strong className="fact-value">
+              {job.work_mode || "Not specified in official post"}
+            </strong>
           </div>
           <div className="fact-cell">
             <span className="fact-label">Compensation</span>
@@ -99,7 +188,34 @@ export function JobDetailView({ job, onBack, onApply }) {
               {job.salary || "Not disclosed in official listing"}
             </strong>
           </div>
+          {job.department && (
+            <div className="fact-cell">
+              <span className="fact-label">Department</span>
+              <strong className="fact-value">{job.department}</strong>
+            </div>
+          )}
+          {job.source_ats && (
+            <div className="fact-cell">
+              <span className="fact-label">Source career board</span>
+              <strong className="fact-value">Official {job.source_ats}</strong>
+            </div>
+          )}
         </section>
+
+        {Array.isArray(job.skills) && job.skills.length > 0 && (
+          <section className="detail-section" aria-labelledby="role-skills-heading">
+            <h2 id="role-skills-heading" className="detail-section-title">
+              Skills mentioned in listing
+            </h2>
+            <div className="detail-skills">
+              {job.skills.map((sk) => (
+                <span key={sk} className="skill-pill">
+                  {sk}
+                </span>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="detail-section" aria-labelledby="role-highlights-heading">
           <h2 id="role-highlights-heading" className="detail-section-title">
@@ -122,19 +238,46 @@ export function JobDetailView({ job, onBack, onApply }) {
 
         <section className="detail-authenticity-note">
           <p>
-            <strong>Direct official link:</strong> Beep links straight to{" "}
-            <code>{officialHost || "the company career portal"}</code> without intermediary forms or recruiter markups.
+            <strong>Direct official destination:</strong>{" "}
+            {hasValidUrl ? (
+              <>
+                Applying takes you straight to <code>{officialHost}</code> without intermediary forms.
+              </>
+            ) : (
+              "This listing does not provide a valid external application link."
+            )}
           </p>
         </section>
+
+        {similarJobs.length > 0 && (
+          <section className="similar-section" aria-labelledby="similar-jobs-heading">
+            <h2 id="similar-jobs-heading" className="detail-section-title">
+              Similar opportunities
+            </h2>
+            <div className="job-list">
+              {similarJobs.map((sim) => (
+                <JobCard
+                  key={sim.id}
+                  job={sim}
+                  isSaved={Boolean(savedMap?.[sim.id])}
+                  activityStatus={activityMap?.[sim.id]?.status || ""}
+                  onToggleSave={onToggleSave}
+                  onSelectJob={onSelectJob}
+                  onApply={onApply}
+                />
+              ))}
+            </div>
+          </section>
+        )}
       </main>
 
-      {job.url && (
-        <div className="detail-sticky-bar">
-          <div className="detail-sticky-inner">
-            <div className="detail-sticky-info">
-              <span className="detail-sticky-company">{job.company}</span>
-              <span className="detail-sticky-role">{job.title}</span>
-            </div>
+      <div className="detail-sticky-bar">
+        <div className="detail-sticky-inner">
+          <div className="detail-sticky-info">
+            <span className="detail-sticky-company">{job.company}</span>
+            <span className="detail-sticky-role">{job.title}</span>
+          </div>
+          {hasValidUrl ? (
             <button
               type="button"
               onClick={() => onApply(job)}
@@ -145,9 +288,11 @@ export function JobDetailView({ job, onBack, onApply }) {
                 <path d="M5.5 12.5 12.5 5.5M7 5.5h5.5V11" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-          </div>
+          ) : (
+            <span className="invalid-link-note">Official link unavailable</span>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }

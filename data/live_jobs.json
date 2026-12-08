@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-08T06:29:34Z",
-  "count": 38,
+  "fetched_at": "2026-12-08T06:45:03Z",
+  "count": 37,
   "jobs": [
     {
       "id": "sr-NielsenIQ-744000165906979",
@@ -12,11 +12,15 @@
       "experience": "Early Career (not specified)",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "General Business",
       "tags": [
         "General Business",
         "Analytics",
         "Full-time"
+      ],
+      "skills": [
+        "Excel"
       ],
       "description_preview": "Behind every report, every market trend, and every business decision our clients make is trusted, high-quality data. As a Data Operations Analyst, you'll play a key role in making that happen.",
       "highlights": [
@@ -43,11 +47,15 @@
       "experience": "2+ years",
       "fresher_tier": false,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "CS",
       "tags": [
         "CS",
         "Operations",
         "Full-time"
+      ],
+      "skills": [
+        "Customer Support"
       ],
       "description_preview": "As a member of the Airbnb Customer Support team, you'll play a vital role as a Resolution Specialist within the volume tiers. Resolution Specialists serve as our initial point of contact, addressing c…",
       "highlights": [
@@ -74,11 +82,19 @@
       "experience": "Early Career (not specified)",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "CAO Org",
       "tags": [
         "CAO Org",
         "Analytics",
         "Full-time"
+      ],
+      "skills": [
+        "Python",
+        "Excel",
+        "Tableau",
+        "Jira",
+        "Accounting"
       ],
       "description_preview": "The AP & Expenses Projects Analyst will play a key role in driving operational excellence, automation, and project coordination within our Accounts Payable and Employee Expense Management functions. T…",
       "highlights": [
@@ -105,12 +121,14 @@
       "experience": "2–5 years",
       "fresher_tier": false,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "Employee and Manager Experience",
       "tags": [
         "Employee and Manager Experience",
         "Operations",
         "Full-time"
       ],
+      "skills": [],
       "description_preview": "Okta is looking for a Benefits Operations Specialist to support in shaping the employee experience globally by administering thoughtful, business-critical and people-focused programs. You will be a ke…",
       "highlights": [
         "Okta is looking for a Benefits Operations Specialist to support in shaping the employee experience globally by administering thoughtful, business-critical and people-focused programs. You will be a key member of the People Operations tea…",
@@ -136,12 +154,14 @@
       "experience": "2–3 years",
       "fresher_tier": false,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "Employee and Manager Experience",
       "tags": [
         "Employee and Manager Experience",
         "Operations",
         "Full-time"
       ],
+      "skills": [],
       "description_preview": "As a People Operations Specialist, you’ll play a critical role in executing our Shared Services processes and programs supporting the Okta Compensation Team across regions. You will be covering our Gl…",
       "highlights": [
         "As a People Operations Specialist, you’ll play a critical role in executing our Shared Services processes and programs supporting the Okta Compensation Team across regions. You will be covering our Global Compensation and Global Payroll…",
@@ -167,11 +187,17 @@
       "experience": "Early Career (not specified)",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "General Business",
       "tags": [
         "General Business",
         "Analytics",
         "Full-time"
+      ],
+      "skills": [
+        "Python",
+        "Excel",
+        "SPSS"
       ],
       "description_preview": "Working with data collected from market research surveys to provide a variety of output reports, using software products such as Quantum, SPSS, Dimensions",
       "highlights": [
@@ -198,12 +224,17 @@
       "experience": "New Grad (0–1 yr)",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "5112 General University",
       "tags": [
         "5112 General University",
         "New Grad",
         "Engineering",
         "Full-time"
+      ],
+      "skills": [
+        "Java",
+        "JavaScript"
       ],
       "description_preview": "Stripe is large enough that individual products and projects can be rapidly deployed to a meaningful fraction of the world’s businesses, but small enough that individual agency still has outsized impa…",
       "highlights": [
@@ -230,12 +261,17 @@
       "experience": "Entry / Associate",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "Marketing Operations",
       "tags": [
         "Marketing Operations",
         "Associate",
         "Marketing",
         "Full-time"
+      ],
+      "skills": [
+        "Marketo",
+        "Salesforce"
       ],
       "description_preview": "We need a Marketing Technology Specialist for our APJ region. You will be the main contact for regional marketing teams. You will make sure they can use our tools for campaigns, events, and webinars.",
       "highlights": [
@@ -262,12 +298,17 @@
       "experience": "Entry / Associate",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": "Hybrid",
       "department": "Early Talent Recruiting",
       "tags": [
         "Early Talent Recruiting",
         "Associate",
         "Design",
         "Full-time"
+      ],
+      "skills": [
+        "AWS",
+        "Azure"
       ],
       "description_preview": "As an Associate Recruiter on our Talent Discovery team, you will have the unique opportunity to become a hiring subject matter expert across all areas of our business, recruiting for technical to non-…",
       "highlights": [
@@ -294,11 +335,16 @@
       "experience": "Early Career (not specified)",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": "Hybrid",
       "department": "Real Estate",
       "tags": [
         "Real Estate",
         "Analytics",
         "Full-time"
+      ],
+      "skills": [
+        "AWS",
+        "Azure"
       ],
       "description_preview": "This role reports to the Senior Manager, Global Real Estate Transactions, and sits within the Global Real Estate team responsible for MongoDB's portfolio of 60+ office and flex locations worldwide. Th…",
       "highlights": [
@@ -325,11 +371,16 @@
       "experience": "Early Career (not specified)",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "General Business",
       "tags": [
         "General Business",
         "Analytics",
         "Full-time"
+      ],
+      "skills": [
+        "AWS",
+        "Jira"
       ],
       "description_preview": "As our company continues to grow, we are looking for qualified candidates to fill the role of Product Analyst reporting to a Product Manager on the Platforms – Product team.",
       "highlights": [
@@ -356,12 +407,21 @@
       "experience": "Entry / Associate",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "General Business",
       "tags": [
         "General Business",
         "Associate",
         "Engineering",
         "Full-time"
+      ],
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "SQL",
+        "PostgreSQL",
+        "Azure",
+        "Kubernetes"
       ],
       "description_preview": "Develop, and maintain Java-based applications using Spring Boot and Spring Framework",
       "highlights": [
@@ -388,11 +448,16 @@
       "experience": "0–1 years",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "General Business",
       "tags": [
         "General Business",
         "Operations",
         "Full-time"
+      ],
+      "skills": [
+        "Excel",
+        "Customer Support"
       ],
       "description_preview": "Specialists play a crucial role in ensuring smooth and efficient support of day-to-day operations. They act as frontline defenders, addressing a wide array of cases, fulfilling setup and access reques…",
       "highlights": [
@@ -419,6 +484,7 @@
       "experience": "Entry / Associate",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "Growth",
       "tags": [
         "Growth",
@@ -426,6 +492,7 @@
         "Marketing",
         "Full-time"
       ],
+      "skills": [],
       "description_preview": "Our culture enables us to be what we are — India’s fastest-growing financial services company. It fosters an environment where collaboration, transparency, and open communication take center-stage and…",
       "highlights": [
         "Our culture enables us to be what we are — India’s fastest-growing financial services company. It fosters an environment where collaboration, transparency, and open communication take center-stage and hierarchies fade away. There is spac…",
@@ -451,12 +518,16 @@
       "experience": "2+ years",
       "fresher_tier": false,
       "job_type": "Full-time",
+      "work_mode": "Hybrid",
       "department": "Support",
       "tags": [
         "Support",
         "Associate",
         "Operations",
         "Full-time"
+      ],
+      "skills": [
+        "Customer Support"
       ],
       "description_preview": "We believe the future of work is Human + AI and are building an AI-native enterprise where human potential is amplified by machine intelligence to solve the world’s hardest security challenges. Driven…",
       "highlights": [
@@ -483,12 +554,17 @@
       "experience": "2–3 years",
       "fresher_tier": false,
       "job_type": "Full-time",
+      "work_mode": "Hybrid",
       "department": "VM - Compliance",
       "tags": [
         "VM - Compliance",
         "Associate",
         "Engineering",
         "Full-time"
+      ],
+      "skills": [
+        "SQL",
+        "Customer Support"
       ],
       "description_preview": "The Professional Services Engineer (PSE) is responsible for installing, deploying, upgrading, and maintaining NICE products and platforms at customer sites. This includes applying hotfixes, participat…",
       "highlights": [
@@ -515,12 +591,14 @@
       "experience": "Early Career (not specified)",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": "Hybrid",
       "department": "CX - Agentic Experience Automation",
       "tags": [
         "CX - Agentic Experience Automation",
         "Operations",
         "Full-time"
       ],
+      "skills": [],
       "description_preview": "You'll operate at the crossroads of AI product strategy, (pre) sales and customer",
       "highlights": [
         "You'll operate at the crossroads of AI product strategy, (pre) sales and customer",
@@ -546,11 +624,16 @@
       "experience": "2–3 years",
       "fresher_tier": false,
       "job_type": "Full-time",
+      "work_mode": "Hybrid",
       "department": "VM - Compliance",
       "tags": [
         "VM - Compliance",
         "Engineering",
         "Full-time"
+      ],
+      "skills": [
+        "SQL",
+        "Customer Support"
       ],
       "description_preview": "The Professional Services Engineer (PSE) is responsible for installing, deploying, upgrading, and maintaining NICE products and platforms at customer sites. This includes applying hotfixes, participat…",
       "highlights": [
@@ -577,11 +660,16 @@
       "experience": "Entry / Associate",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "General Business",
       "tags": [
         "General Business",
         "Associate",
         "Full-time"
+      ],
+      "skills": [
+        "Excel",
+        "Data Analysis"
       ],
       "description_preview": "As an ACCE Research Associate, you'll play a key role in supporting Consumer & Market Research teams across different global regions. Working within NIQ's Analytical & Capability Center of Excellence…",
       "highlights": [
@@ -608,11 +696,16 @@
       "experience": "Early Career (not specified)",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "Enterprise Applications",
       "tags": [
         "Enterprise Applications",
         "Engineering",
         "Full-time"
+      ],
+      "skills": [
+        "SQL",
+        "CI/CD"
       ],
       "description_preview": "The same principles built into our products are reflected in how our team works: we embrace AI as a core productivity multiplier, with all team members expected to incorporate AI into their daily work…",
       "highlights": [
@@ -639,10 +732,14 @@
       "experience": "2+ years",
       "fresher_tier": false,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "Operations",
       "tags": [
         "Operations",
         "Full-time"
+      ],
+      "skills": [
+        "Salesforce"
       ],
       "description_preview": "We are looking for an Order Fulfillment Specialist to join our expanding Global Order Management team. This role will work directly with Sales, Sales Operations, and Distribution to process sales orde…",
       "highlights": [
@@ -669,11 +766,13 @@
       "experience": "Internship",
       "fresher_tier": true,
       "job_type": "Internship",
+      "work_mode": "Hybrid",
       "department": "Product",
       "tags": [
         "Product",
         "Internship"
       ],
+      "skills": [],
       "description_preview": "The Product Management team at Rubrik drives forward our vision of delivering a market-leading platform that addresses the world’s most critical cyber resilience and data security challenges.",
       "highlights": [
         "The Product Management team at Rubrik drives forward our vision of delivering a market-leading platform that addresses the world’s most critical cyber resilience and data security challenges.",
@@ -699,12 +798,14 @@
       "experience": "Early Career (not specified)",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "Sales",
       "tags": [
         "Sales",
         "Operations",
         "Full-time"
       ],
+      "skills": [],
       "description_preview": "Identity is now the front door for attackers, and organisations across government, financial services, healthcare and critical infrastructure rely on Rubrik to recover quickly when identity systems li…",
       "highlights": [
         "Identity is now the front door for attackers, and organisations across government, financial services, healthcare and critical infrastructure rely on Rubrik to recover quickly when identity systems like Active Directory and Entra ID are…",
@@ -730,10 +831,16 @@
       "experience": "Internship",
       "fresher_tier": true,
       "job_type": "Internship",
+      "work_mode": null,
       "department": "Engineering",
       "tags": [
         "Engineering",
         "Internship"
+      ],
+      "skills": [
+        "JavaScript",
+        "TypeScript",
+        "React"
       ],
       "description_preview": "Overview of our technology from our Co-founder Soham Mazumdar - Intelligent Data Management Across Clouds",
       "highlights": [
@@ -760,11 +867,15 @@
       "experience": "2–4 years",
       "fresher_tier": false,
       "job_type": "Full-time",
+      "work_mode": "Hybrid",
       "department": "IT Digital Employee Experience",
       "tags": [
         "IT Digital Employee Experience",
         "Analytics",
         "Full-time"
+      ],
+      "skills": [
+        "Customer Support"
       ],
       "description_preview": "We believe the future of work is Human + AI and are building an AI-native enterprise where human potential is amplified by machine intelligence to solve the world’s hardest security challenges. Driven…",
       "highlights": [
@@ -791,6 +902,7 @@
       "experience": "Entry / Associate",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "4899 SDC - Bridge RiskOps",
       "tags": [
         "4899 SDC - Bridge RiskOps",
@@ -798,6 +910,7 @@
         "Operations",
         "Full-time"
       ],
+      "skills": [],
       "description_preview": "We are looking for someone passionate about fighting fraud, is naturally curious, and has a strong desire to network with peers and partners within the fraud space.  You will be responsible for conduc…",
       "highlights": [
         "We are looking for someone passionate about fighting fraud, is naturally curious, and has a strong desire to network with peers and partners within the fraud space.  You will be responsible for conducting account investigations, making a…",
@@ -823,12 +936,14 @@
       "experience": "Internship",
       "fresher_tier": true,
       "job_type": "Internship",
+      "work_mode": null,
       "department": "Growth",
       "tags": [
         "Growth",
         "Internship",
         "Marketing"
       ],
+      "skills": [],
       "description_preview": "Our culture enables us to be what we are — India’s fastest-growing financial services company. It fosters an environment where collaboration, transparency, and open communication take center-stage and…",
       "highlights": [
         "Our culture enables us to be what we are — India’s fastest-growing financial services company. It fosters an environment where collaboration, transparency, and open communication take center-stage and hierarchies fade away. There is spac…",
@@ -845,37 +960,6 @@
       "is_authentic": true
     },
     {
-      "id": "lever-cred-9db9ef42-d80c-4a80-a872-09d5c9f1a38e",
-      "title": "contact centre platform specialist",
-      "company": "CRED",
-      "company_domain": "cred.club",
-      "city": "Bengaluru",
-      "location_raw": "bengaluru",
-      "experience": "Early Career (not specified)",
-      "fresher_tier": true,
-      "job_type": "consultant",
-      "department": "operations excellence",
-      "tags": [
-        "operations excellence",
-        "Operations",
-        "consultant"
-      ],
-      "description_preview": "develop and drive the roadmap for dialer and contact-centre platform improvements, prioritising initiatives based on customer impact, agent experience, operational risk, and business needs",
-      "highlights": [
-        "develop and drive the roadmap for dialer and contact-centre platform improvements, prioritising initiatives based on customer impact, agent experience, operational risk, and business needs",
-        "identify opportunities to simplify call-handling processes, improve agent experience, optimise platform integrations, and reduce manual effort and operational friction",
-        "drive the investigation and resolution of recurring platform issues through structured troubleshooting, root-cause analysis, preventive actions, and effective incident and change management",
-        "improve platform health monitoring and ensure critical customer-support workflows are reliable, well-documented, and operationally ready",
-        "partner with Data and Engineering teams to improve the reliability, availability, and integrity of dialer and contact-centre data while reducing manual reporting efforts",
-        "work closely with Operations, Technology, Data, Security, and external platform partners to translate business requirements into technical improvements and drive seamless execution"
-      ],
-      "salary": null,
-      "posted_on": "2026-11-24",
-      "url": "https://jobs.lever.co/cred/9db9ef42-d80c-4a80-a872-09d5c9f1a38e",
-      "source_ats": "Lever",
-      "is_authentic": true
-    },
-    {
       "id": "gh-elastic-8379881",
       "title": "Marketplace Deal Operations Specialist, EMEA",
       "company": "Elastic",
@@ -885,11 +969,17 @@
       "experience": "Early Career (not specified)",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "Deal Desk",
       "tags": [
         "Deal Desk",
         "Operations",
         "Full-time"
+      ],
+      "skills": [
+        "AWS",
+        "Azure",
+        "Salesforce"
       ],
       "description_preview": "We’re hiring a Marketplace Deal Operations Analyst to become the hands-on expert in cloud marketplace transactions (AWS, Azure and GCP) for our EMEA business. This role takes the operational detail of…",
       "highlights": [
@@ -916,11 +1006,15 @@
       "experience": "Early Career (not specified)",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": "Hybrid",
       "department": "Corporate Services, Management",
       "tags": [
         "Corporate Services, Management",
         "Operations",
         "Full-time"
+      ],
+      "skills": [
+        "Accounting"
       ],
       "description_preview": "You will be part of a dynamic and professional accounting team responsible for managing the revenue recognition of Nice. The role offers exposure to the Software industry and to complex and challengin…",
       "highlights": [
@@ -947,12 +1041,17 @@
       "experience": "2+ years",
       "fresher_tier": false,
       "job_type": "Full-time",
+      "work_mode": "Onsite",
       "department": "4168 SDC - Credit Operations",
       "tags": [
         "4168 SDC - Credit Operations",
         "Associate",
         "Operations",
         "Full-time"
+      ],
+      "skills": [
+        "Excel",
+        "Accounting"
       ],
       "description_preview": "Stripe is launching Stripe Delivery Centers - a brand new global team to design, implement and grow Stripe’s operations for the next decade. We are looking for dynamic and curious people that have a p…",
       "highlights": [
@@ -979,11 +1078,15 @@
       "experience": "Early Career (not specified)",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "6451 COE F&S (SDC)",
       "tags": [
         "6451 COE F&S (SDC)",
         "Analytics",
         "Full-time"
+      ],
+      "skills": [
+        "Accounting"
       ],
       "description_preview": "We are building an elite team to drive financial insight and strategy at Stripe. The Corporate Finance & Strategy team brings understanding and predictability to Stripe’s financials, and we work toget…",
       "highlights": [
@@ -1010,11 +1113,19 @@
       "experience": "2–3 years",
       "fresher_tier": false,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "4203 BFin - Accounting (SDC)",
       "tags": [
         "4203 BFin - Accounting (SDC)",
         "Analytics",
         "Full-time"
+      ],
+      "skills": [
+        "Python",
+        "SQL",
+        "Excel",
+        "Tableau",
+        "Accounting"
       ],
       "description_preview": "The Product Accounting team at Stripe supports products across Stripe by providing guidance on accounting implications and enabling teams to make informed strategic decisions. The team records busines…",
       "highlights": [
@@ -1041,11 +1152,18 @@
       "experience": "Early Career (not specified)",
       "fresher_tier": true,
       "job_type": "FullTime",
+      "work_mode": "Remote",
       "department": "Marketing",
       "tags": [
         "Marketing",
         "Engineering",
         "FullTime"
+      ],
+      "skills": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "PostgreSQL"
       ],
       "description_preview": "We're looking for a Developer Relations Engineer to join our team and help more developers discover, learn, and build with Supabase. You'll create high-impact content, build real-world projects, and r…",
       "highlights": [
@@ -1072,11 +1190,16 @@
       "experience": "Early Career (not specified)",
       "fresher_tier": true,
       "job_type": "FullTime",
+      "work_mode": null,
       "department": "Customer Experience",
       "tags": [
         "Customer Experience",
         "Operations",
         "FullTime"
+      ],
+      "skills": [
+        "SQL",
+        "Customer Support"
       ],
       "description_preview": "You will work closely with our enterprise customers and engineers to resolve the most complex issues. You will also help build out systems and processes to manage tasks from report to completion. You…",
       "highlights": [
@@ -1103,11 +1226,16 @@
       "experience": "2+ years",
       "fresher_tier": false,
       "job_type": "FullTime",
+      "work_mode": "Remote",
       "department": "Engineering",
       "tags": [
         "Engineering",
         "Operations",
         "FullTime"
+      ],
+      "skills": [
+        "SQL",
+        "Customer Support"
       ],
       "description_preview": "We’re looking for a Billing Support Specialist to play a critical role in shaping our billing experience.",
       "highlights": [
@@ -1134,11 +1262,17 @@
       "experience": "2–3 years",
       "fresher_tier": false,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "Regional Marketing - AMER",
       "tags": [
         "Regional Marketing - AMER",
         "Marketing",
         "Full-time"
+      ],
+      "skills": [
+        "Excel",
+        "Tableau",
+        "Salesforce"
       ],
       "description_preview": "We are actively looking for a marketing professional to assist regional marketers in planning, execution, and roll-out of a high quantity (and quality) of Elastic programs in The Americas. The marketi…",
       "highlights": [
@@ -1165,12 +1299,14 @@
       "experience": "Early Career (not specified)",
       "fresher_tier": true,
       "job_type": "Full-time",
+      "work_mode": null,
       "department": "Private Wealth ",
       "tags": [
         "Private Wealth ",
         "Operations",
         "Full-time"
       ],
+      "skills": [],
       "description_preview": "Our culture enables us to be what we are — India’s fastest-growing financial services company. It fosters an environment where collaboration, transparency, and open communication take center-stage and…",
       "highlights": [
         "Our culture enables us to be what we are — India’s fastest-growing financial services company. It fosters an environment where collaboration, transparency, and open communication take center-stage and hierarchies fade away. There is spac…",

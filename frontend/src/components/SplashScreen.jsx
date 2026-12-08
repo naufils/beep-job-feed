@@ -5,7 +5,7 @@ export function SplashScreen({ totalCount, ready, onContinue }) {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       onContinue();
-    }, 1450);
+    }, 1050);
     return () => window.clearTimeout(timer);
   }, [onContinue]);
 
@@ -21,7 +21,7 @@ export function SplashScreen({ totalCount, ready, onContinue }) {
         <div className="splash-brand">
           <span className="splash-wordmark">Beep</span>
           <p className="splash-tagline">
-            First-job roles, straight from company teams.
+            First-job discovery, straight from real teams.
           </p>
         </div>
 
@@ -30,7 +30,7 @@ export function SplashScreen({ totalCount, ready, onContinue }) {
           <span>
             {ready && totalCount > 0
               ? `${totalCount} verified career-page openings ready`
-              : "Connecting to official company boards"}
+              : "Syncing official company career boards"}
           </span>
         </div>
 
@@ -38,12 +38,8 @@ export function SplashScreen({ totalCount, ready, onContinue }) {
           <span className="splash-progress-fill" />
         </div>
 
-        <button
-          type="button"
-          onClick={onContinue}
-          className="splash-skip"
-        >
-          Enter job feed
+        <button type="button" onClick={onContinue} className="splash-skip">
+          Enter Beep
         </button>
       </div>
     </div>

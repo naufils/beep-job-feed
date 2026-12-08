@@ -184,7 +184,7 @@ HEADING_STOPWORDS = {
 }
 
 
-def _get_json(url: str, timeout: int = 8):
+def _get_json(url: str, timeout: int = 5):
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
@@ -321,6 +321,56 @@ def _is_fresher_tier(exp_label: str) -> bool:
     return False
 
 
+KNOWN_SKILLS = [
+    ("Python", r"\bpython\b"),
+    ("Java", r"\bjava\b"),
+    ("Spring Boot", r"\bspring\s*boot\b"),
+    ("JavaScript", r"\bjavascript\b"),
+    ("TypeScript", r"\btypescript\b"),
+    ("React", r"\breact(?:\.js)?\b"),
+    ("SQL", r"\bsql\b"),
+    ("PostgreSQL", r"\bpostgres(?:ql)?\b"),
+    ("AWS", r"\baws\b"),
+    ("Azure", r"\bazure\b"),
+    ("Kubernetes", r"\bkubernetes\b|\baks\b|\beks\b"),
+    ("Docker", r"\bdocker\b"),
+    ("CI/CD", r"\bci/cd\b"),
+    ("Linux", r"\blinux\b"),
+    ("Excel", r"\bexcel\b|\bspreadsheets?\b"),
+    ("Tableau", r"\btableau\b"),
+    ("SPSS", r"\bspss\b"),
+    ("Marketo", r"\bmarketo\b"),
+    ("Salesforce", r"\bsalesforce\b"),
+    ("Jira", r"\bjira\b"),
+    ("Accounting", r"\baccounting\b|\bgaap\b|\breconciliation\b"),
+    ("Data Analysis", r"\bdata\s+analy(?:sis|tics)\b"),
+    ("Customer Support", r"\bcustomer\s+support\b|\btroubleshooting\b"),
+]
+
+
+def _extract_work_mode(loc_raw: str, text: str) -> str | None:
+    loc_low = (loc_raw or "").lower()
+    text_low = (text or "").lower()
+    if "remote" in loc_low or "fully remote" in text_low or "100% remote" in text_low:
+        return "Remote"
+    if "hybrid" in loc_low or "hybrid working" in text_low or "hybrid model" in text_low or "hybrid work" in text_low:
+        return "Hybrid"
+    if "onsite" in loc_low or "on-site" in loc_low or "in-office" in text_low or "on-site" in text_low:
+        return "Onsite"
+    return None
+
+
+def _extract_skills(title: str, text: str) -> list[str]:
+    combined = f"{title}\n{text}"
+    matched: list[str] = []
+    for label, pattern in KNOWN_SKILLS:
+        if re.search(pattern, combined, flags=re.I):
+            matched.append(label)
+        if len(matched) >= 6:
+            break
+    return matched
+
+
 def _build_tags(title: str, department: str, experience: str, job_type: str) -> list[str]:
     tags: list[str] = []
     t = title.lower()
@@ -396,8 +446,10 @@ def _fetch_board_jobs(source: tuple[str, str, str, str]) -> list[dict]:
                         "experience": exp_label,
                         "fresher_tier": _is_fresher_tier(exp_label),
                         "job_type": job_type,
+                        "work_mode": _extract_work_mode(loc_raw, raw_text),
                         "department": dept or None,
                         "tags": _build_tags(title, dept, exp_label, job_type),
+                        "skills": _extract_skills(title, raw_text),
                         "description_preview": preview,
                         "highlights": highlights,
                         "salary": None,
@@ -444,8 +496,10 @@ def _fetch_board_jobs(source: tuple[str, str, str, str]) -> list[dict]:
                         "experience": exp_label,
                         "fresher_tier": _is_fresher_tier(exp_label),
                         "job_type": job_type,
+                        "work_mode": _extract_work_mode(loc_raw, raw_text),
                         "department": dept or None,
                         "tags": _build_tags(title, dept, exp_label, job_type),
+                        "skills": _extract_skills(title, raw_text),
                         "description_preview": preview,
                         "highlights": highlights,
                         "salary": None,
@@ -481,8 +535,10 @@ def _fetch_board_jobs(source: tuple[str, str, str, str]) -> list[dict]:
                         "experience": exp_label,
                         "fresher_tier": _is_fresher_tier(exp_label),
                         "job_type": job_type,
+                        "work_mode": _extract_work_mode(loc_raw, raw_text),
                         "department": dept or None,
                         "tags": _build_tags(title, dept, exp_label, job_type),
+                        "skills": _extract_skills(title, raw_text),
                         "description_preview": preview,
                         "highlights": highlights,
                         "salary": comp or None,
@@ -526,8 +582,10 @@ def _fetch_board_jobs(source: tuple[str, str, str, str]) -> list[dict]:
                         "experience": exp_label,
                         "fresher_tier": _is_fresher_tier(exp_label),
                         "job_type": job_type,
+                        "work_mode": _extract_work_mode(loc_raw, raw_text),
                         "department": dept or None,
                         "tags": _build_tags(title, dept, exp_label, job_type),
+                        "skills": _extract_skills(title, raw_text),
                         "description_preview": preview,
                         "highlights": highlights,
                         "salary": None,
@@ -546,24 +604,18 @@ def _is_url_active(url: str) -> bool:
     """Verify the official job URL is active (filter out 404/410 closed postings)."""
     if not url:
         return False
-    for method in ("HEAD", "GET"):
-        try:
-            req = urllib.request.Request(
-                url,
-                headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"},
-                method=method,
-            )
-            with urllib.request.urlopen(req, timeout=6) as resp:
-                return resp.status < 400
-        except urllib.error.HTTPError as err:
-            if err.code in (404, 410):
-                return False
-            if err.code == 405 and method == "HEAD":
-                continue
-            return True
-        except Exception:
-            return True
-    return True
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"},
+            method="HEAD",
+        )
+        with urllib.request.urlopen(req, timeout=4) as resp:
+            return resp.status < 400
+    except urllib.error.HTTPError as err:
+        return err.code not in (404, 410)
+    except Exception:
+        return True
 
 
 def fetch_all_live_jobs(verify_urls: bool = True) -> dict:

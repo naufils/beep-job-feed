@@ -1,4 +1,4 @@
-export function SearchBar({ value, onChange, onClear }) {
+export function SearchBar({ value, onChange, onClear, autoFocus = false }) {
   return (
     <div className="search-field">
       <label htmlFor="job-search-input" className="sr-only">
@@ -15,9 +15,10 @@ export function SearchBar({ value, onChange, onClear }) {
         type="text"
         inputMode="search"
         autoComplete="off"
+        autoFocus={autoFocus}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        placeholder="Search role or company (analyst, Stripe)"
+        placeholder="Search role, skill, or company"
         className="search-input"
       />
       {value && (

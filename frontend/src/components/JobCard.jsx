@@ -25,10 +25,25 @@ export function getExperienceTone(experience) {
   return "is-neutral";
 }
 
-export function JobCard({ job, onSelectJob, onApply }) {
+export function formatActivityStatus(status) {
+  if (status === "applied_self_reported") return "Applied (self-reported)";
+  if (status === "redirected") return "Redirected";
+  if (status === "initiated") return "Initiated";
+  return "";
+}
+
+export function JobCard({
+  job,
+  isSaved = false,
+  activityStatus = "",
+  onToggleSave,
+  onSelectJob,
+  onApply,
+}) {
   const formattedDate = formatPostedDate(job.posted_on);
   const expTone = getExperienceTone(job.experience);
   const visibleTags = (job.tags || []).slice(0, 3);
+  const statusLabel = formatActivityStatus(activityStatus);
 
   return (
     <article className="job-card">
@@ -42,11 +57,27 @@ export function JobCard({ job, onSelectJob, onApply }) {
             )}
           </div>
         </div>
-        {formattedDate && (
-          <time className="job-date" dateTime={job.posted_on}>
-            {formattedDate}
-          </time>
-        )}
+
+        <div className="job-card-top-right">
+          {formattedDate && (
+            <time className="job-date" dateTime={job.posted_on}>
+              {formattedDate}
+            </time>
+          )}
+          {onToggleSave && (
+            <button
+              type="button"
+              onClick={() => onToggleSave(job)}
+              aria-pressed={isSaved}
+              aria-label={isSaved ? `Remove ${job.title} from saved jobs` : `Save ${job.title}`}
+              className={`save-icon-btn${isSaved ? " is-saved" : ""}`}
+            >
+              <svg viewBox="0 0 20 20" fill={isSaved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h7A1.5 1.5 0 0 1 15 4.5v12.2l-5-3-5 3V4.5Z" strokeLinejoin="round" />
+              </svg>
+            </button>
+          )}
+        </div>
       </div>
 
       <h2 className="job-title">
@@ -76,8 +107,12 @@ export function JobCard({ job, onSelectJob, onApply }) {
         {job.experience && (
           <span className={`exp-badge ${expTone}`}>{job.experience}</span>
         )}
+        {job.work_mode && <span className="meta-item">{job.work_mode}</span>}
         {job.job_type && <span className="meta-item">{job.job_type}</span>}
         {job.salary && <span className="meta-item">{job.salary}</span>}
+        {statusLabel && (
+          <span className={`activity-pill status-${activityStatus}`}>{statusLabel}</span>
+        )}
       </div>
 
       <div className="job-card-footer">
