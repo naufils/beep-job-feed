@@ -7,6 +7,14 @@ const STAGE_LABELS = {
   "early-career": "Early Career (0–2+ yrs)",
 };
 
+const ROLE_LABELS = {
+  engineering: "Engineering & Dev",
+  analytics: "Data & Analytics",
+  marketing: "Marketing & Content",
+  operations: "Operations & Support",
+  "product-design": "Product & Design",
+};
+
 export function PreferencesView({
   prefs,
   onStartGuidedTuning,
@@ -49,7 +57,11 @@ export function PreferencesView({
         <dl className="pref-list">
           <div className="pref-item">
             <dt>Desired tracks</dt>
-            <dd>{prefs.roles.length > 0 ? prefs.roles.join(", ") : "Open to all tracks"}</dd>
+            <dd>
+              {prefs.roles.length > 0
+                ? prefs.roles.map((r) => ROLE_LABELS[r] || r).join(", ")
+                : "Open to all tracks"}
+            </dd>
           </div>
           <div className="pref-item">
             <dt>Preferred locations</dt>

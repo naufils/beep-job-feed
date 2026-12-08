@@ -25,6 +25,7 @@ export function ApplyHandoffModal({
   onMarkApplied,
   onSaveForLater,
   onExploreSimilar,
+  onBackToFeed,
   onClose,
 }) {
   useEffect(() => {
@@ -167,7 +168,11 @@ export function ApplyHandoffModal({
               >
                 Explore similar opportunities
               </button>
-              <button type="button" onClick={onClose} className="btn-secondary-full">
+              <button
+                type="button"
+                onClick={onBackToFeed || onClose}
+                className="btn-secondary-full"
+              >
                 Back to feed
               </button>
             </div>

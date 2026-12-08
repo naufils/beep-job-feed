@@ -899,6 +899,10 @@ export default function App() {
         onMarkApplied={(job) => handleMarkSelfReportedApplied(job, true)}
         onSaveForLater={handleSaveFromReturn}
         onExploreSimilar={handleExploreSimilarFromExpiredOrApply}
+        onBackToFeed={() => {
+          setApplyModal({ job: null, phase: "confirm" });
+          handleBackFromDetail();
+        }}
         onClose={() => setApplyModal({ job: null, phase: "confirm" })}
       />
 
