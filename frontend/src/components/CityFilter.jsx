@@ -2,8 +2,8 @@ export function CityFilter({ cities, selectedCity, onSelectCity }) {
   const options = ["", ...cities];
 
   return (
-    <div className="city-filter" role="group" aria-label="Filter jobs by city">
-      <div className="city-list">
+    <div className="filter-group" role="group" aria-label="Filter jobs by city">
+      <div className="chip-grid">
         {options.map((city) => {
           const isAll = city === "";
           const isSelected = selectedCity === city;
@@ -13,7 +13,7 @@ export function CityFilter({ cities, selectedCity, onSelectCity }) {
               type="button"
               aria-pressed={isSelected}
               onClick={() => onSelectCity(isSelected && !isAll ? "" : city)}
-              className={`city-chip${isSelected ? " is-active" : ""}`}
+              className={`filter-chip${isSelected ? " is-active" : ""}`}
             >
               {isAll ? "All cities" : city}
             </button>

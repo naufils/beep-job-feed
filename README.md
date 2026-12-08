@@ -1,19 +1,21 @@
-# Beep — Fresher Job Feed
+# Beep — Next-Gen Early-Career Job Discovery
 
-A mobile-first job discovery application and Python data-processing API built to help freshers quickly find entry-level opportunities (0–1 year experience) by city and role.
-
-## Overview
-
-`jobfeed/feed.py` cleans, deduplicates, and filters `data/jobs.json` (325 job records, including 25 tracking-URL duplicates and mixed city casing/aliases) into a structured fresher-only feed sorted newest first. A FastAPI backend exposes the search logic over HTTP (`GET /jobs`), and a React + Vite frontend provides a clean, mobile-first discovery interface.
+A mobile-first job discovery app and Python data-processing API designed for freshers and early-career talent, paired with Taste Skill design principles and live job data sourced directly from official company career boards.
 
 - **Repository:** https://github.com/naufils/beep-job-feed
 - **Live Frontend (GitHub Pages):** https://naufils.github.io/beep-job-feed/
 
+## Overview
+
+1. **Starter Engine & Bug Fixes (`jobfeed/feed.py`):** Fixes city alias case-folding, minimum experience parsing (`0-2 yrs`, `1-3 years`), and case-insensitive / tracking-param deduplication on `data/jobs.json`, while adding `search(jobs, city=None, role_contains=None, fresher_only=True)`.
+2. **Authentic Live Career Pipeline (`scripts/fetch_real_jobs.py` -> `data/live_jobs.json`):** Fetches real early-career roles directly from official Greenhouse, Lever, Ashby, and SmartRecruiters career endpoints (`Stripe`, `NielsenIQ`, `NICE`, `Rubrik`, `Okta`, `Elastic`, `Groww`, `MongoDB`, `Zscaler`, `Supabase`, `Airbnb`, `GitLab`, `CRED`, `Notion`), parses actual experience requirements from job descriptions, strips boilerplate, and verifies URLs are active (filtering out 404/410 postings).
+3. **End-to-End Mobile App (`frontend/`):** Guided by `.agents/skills/taste-skill/`, opens with an animated Obsidian Ink + Electric Lime splash screen, lightweight city/track onboarding (no signup wall), editorial job cards with company marks, full job detail view, and a transparent external career-page handoff modal.
+
 ## Tech Stack
 
 - **Backend:** Python 3, FastAPI, Uvicorn, Pytest, HTTPX
-- **Frontend:** React 18, Vite 5, Vanilla CSS (mobile-first design tokens, Inter typography)
-- **Data:** `data/jobs.json` (single source of truth; synced to `frontend/public/data/jobs.json` during frontend builds)
+- **Frontend:** React 18, Vite 5, Vanilla CSS (`Space Grotesk` + `Inter`, design tokens)
+- **Data Sources:** Official Greenhouse, Lever, Ashby, and SmartRecruiters public career APIs (`data/live_jobs.json`), plus preserved `data/jobs.json` for starter unit tests
 
 ## Installation
 
@@ -25,7 +27,13 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2. Frontend Setup
+### 2. Refresh Live Career Jobs (Optional)
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/fetch_real_jobs.py
+```
+
+### 3. Frontend Setup
 
 ```bash
 cd frontend
@@ -42,8 +50,8 @@ Start the API server from the repository root:
 uvicorn jobfeed.api:app --reload --port 8000
 ```
 
-- If `frontend/dist` has been built (`cd frontend && npm run build`), FastAPI also serves the frontend at `http://127.0.0.1:8000/`.
-- Health check: `GET http://127.0.0.1:8000/health`
+- Serves `GET /jobs` (starter feed from `data/jobs.json`), `GET /live-jobs` (authentic career-board feed from `data/live_jobs.json`), and `GET /health`.
+- If `frontend/dist` has been built (`cd frontend && npm run build`), FastAPI also serves the app at `http://127.0.0.1:8000/`.
 
 ### Frontend Dev Server (Vite + API Proxy)
 
@@ -54,11 +62,11 @@ cd frontend
 npm run dev
 ```
 
-Open `http://localhost:5173`. Vite proxies `/jobs` and `/health` requests to `http://127.0.0.1:8000`.
+Open `http://localhost:5173`. Vite proxies `/jobs`, `/live-jobs`, and `/health` to `http://127.0.0.1:8000`.
 
 ### Frontend Standalone Static Build
 
-To build a standalone static bundle that reads `./data/jobs.json` directly without a Python server:
+To build a standalone static bundle that reads synced `./data/live_jobs.json` directly:
 
 ```bash
 cd frontend
@@ -70,22 +78,22 @@ npm run build:static
 From the repository root:
 
 ```bash
-pytest -q
+pytest -v
 ```
 
-Or explicitly via the virtual environment:
+## API Endpoint Examples
 
-```bash
-.venv/bin/pytest -v
-```
-
-## API Endpoint Example
-
+Starter endpoint:
 ```bash
 curl "http://127.0.0.1:8000/jobs?city=Pune&q=analyst"
 ```
 
-Example response (`200 OK`):
+Live career-board endpoint:
+```bash
+curl "http://127.0.0.1:8000/live-jobs?city=Pune&fresher_only=true"
+```
+
+Example `/jobs` response (`200 OK`):
 
 ```json
 {
@@ -95,15 +103,7 @@ Example response (`200 OK`):
     "q": "analyst",
     "fresher_only": true
   },
-  "available_cities": [
-    "Bengaluru",
-    "Gurugram",
-    "Hyderabad",
-    "Mumbai",
-    "New Delhi",
-    "Pune",
-    "Remote"
-  ],
+  "available_cities": ["Bengaluru", "Gurugram", "Hyderabad", "Mumbai", "New Delhi", "Pune", "Remote"],
   "jobs": [
     {
       "id": "J156",
@@ -118,13 +118,9 @@ Example response (`200 OK`):
 }
 ```
 
-Query parameters:
-- `city` (optional, max 100 chars): Filters by normalized city name (e.g., `Pune`, `Bangalore` -> `Bengaluru`, `Delhi` -> `New Delhi`).
-- `q` (optional, max 100 chars): Case-insensitive substring search against job titles.
-- `fresher_only` (optional boolean, default `true`): Set `fresher_only=false` to include experienced roles.
-
 ## Known Limitations
 
-- **Dataset scope:** `data/jobs.json` contains 325 synthetic records without salary, job type, or job description fields; the UI only renders fields present in the dataset and does not fabricate missing attributes.
-- **Data edge cases in source JSON:** A small number of synthetic records combine senior titles with fresher eligibility (e.g., `Senior Software Engineer` with `Internship`). Also, `fresher_feed` deduplicates by `(company, title, normalized_city)` before checking `is_fresher`, preserving the starter contract.
-- **Backend hosting:** No Python PaaS CLI/account is configured in this environment, so the FastAPI backend is documented for local execution (`uvicorn`), while the static frontend build can be hosted standalone via GitHub Pages.
+- **Unavailable ATS fields:** Most companies in Greenhouse, Lever, and SmartRecruiters do not publish structured salary ranges or explicit years-of-experience fields in API metadata; the UI displays compensation only when disclosed and marks unstated fields transparently rather than fabricating data.
+- **Static snapshot on GitHub Pages:** The GitHub Pages deployment serves the verified `data/live_jobs.json` snapshot built via `scripts/fetch_real_jobs.py` rather than hitting a hosted Python server; refreshing live jobs requires running `scripts/fetch_real_jobs.py` or calling the local FastAPI backend.
+- **Bot-protected corporate pages:** Some corporate career domains (e.g., `rubrik.com`) return HTTP 403 to automated headless `HEAD` probes even when their Greenhouse ATS API confirms the role is active; those active postings are kept and open cleanly in a real user browser.
+- **Backend hosting:** No Python PaaS CLI/account is configured in this environment, so the FastAPI backend is documented for local execution (`uvicorn`).

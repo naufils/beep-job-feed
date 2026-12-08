@@ -35,7 +35,7 @@ export function normalizeCity(city) {
 export function minYears(experience) {
   const text = cleanText(experience).toLowerCase();
   if (!text) return null;
-  if (text.includes("fresher") || text.includes("intern")) {
+  if (text.includes("fresher") || text.includes("intern") || text.includes("new grad")) {
     return 0;
   }
   const matches = text.match(/\d+/g);
@@ -44,6 +44,9 @@ export function minYears(experience) {
 }
 
 export function isFresher(job) {
+  if (typeof job?.fresher_tier === "boolean") {
+    return job.fresher_tier;
+  }
   const years = minYears(job?.experience);
   return years !== null && years <= 1;
 }
@@ -93,26 +96,45 @@ export function dedupeJobs(jobs) {
   return out;
 }
 
-export function fresherFeed(jobs) {
-  return dedupeJobs(jobs)
-    .filter((job) => isFresher(job))
-    .map((job) => ({ ...job, city: normalizeCity(job.city) }));
-}
-
-export function searchJobs(jobs, { city = null, q = null, fresherOnly = true } = {}) {
-  const base = fresherOnly
-    ? fresherFeed(jobs)
-    : dedupeJobs(jobs).map((job) => ({ ...job, city: normalizeCity(job.city) }));
-
+export function filterLiveJobs(
+  jobs,
+  { city = null, q = null, track = null, fresherOnly = false } = {}
+) {
   const targetCity = cleanText(city) ? normalizeCity(city).toLowerCase() : "";
   const query = cleanText(q).toLowerCase();
+  const targetTrack = cleanText(track).toLowerCase();
 
-  const filtered = base.filter((job) => {
+  const filtered = jobs.filter((job) => {
+    if (fresherOnly && !isFresher(job)) {
+      return false;
+    }
     if (targetCity && normalizeCity(job.city).toLowerCase() !== targetCity) {
       return false;
     }
-    if (query && !cleanText(job.title).toLowerCase().includes(query)) {
-      return false;
+    if (targetTrack) {
+      const tagsLow = (job.tags || []).map((t) => String(t).toLowerCase());
+      const expLow = String(job.experience || "").toLowerCase();
+      if (targetTrack === "internship-newgrad") {
+        const match =
+          expLow.includes("internship") ||
+          expLow.includes("new grad") ||
+          tagsLow.includes("internship") ||
+          tagsLow.includes("new grad");
+        if (!match) return false;
+      } else if (!tagsLow.includes(targetTrack)) {
+        return false;
+      }
+    }
+    if (query) {
+      const haystack = [
+        job.title || "",
+        job.company || "",
+        job.description_preview || "",
+        ...(job.tags || []),
+      ]
+        .join(" ")
+        .toLowerCase();
+      if (!haystack.includes(query)) return false;
     }
     return true;
   });
@@ -124,8 +146,8 @@ export function searchJobs(jobs, { city = null, q = null, fresherOnly = true } =
   });
 }
 
-export function extractAvailableCities(jobs, { fresherOnly = true } = {}) {
-  const base = searchJobs(jobs, { fresherOnly });
+export function extractAvailableCities(jobs, { fresherOnly = false } = {}) {
+  const base = filterLiveJobs(jobs, { fresherOnly });
   const cities = new Set();
   for (const job of base) {
     if (job.city) cities.add(job.city);

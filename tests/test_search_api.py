@@ -97,3 +97,27 @@ def test_get_jobs_invalid_params():
 
     too_long = client.get("/jobs", params={"q": "x" * 101})
     assert too_long.status_code == 422
+
+
+def test_get_live_jobs_endpoint():
+    resp = client.get("/live-jobs")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["source"] == "live-ats"
+    assert data["count"] == len(data["jobs"])
+    assert data["count"] > 0
+    assert "Pune" in data["available_cities"]
+    dates = [j["posted_on"] for j in data["jobs"]]
+    assert dates == sorted(dates, reverse=True)
+    assert all(j.get("is_authentic") is True and j.get("url", "").startswith("https://") for j in data["jobs"])
+
+    pune_resp = client.get("/live-jobs", params={"city": "Pune"})
+    assert pune_resp.status_code == 200
+    pune_data = pune_resp.json()
+    assert pune_data["count"] >= 1
+    assert all(j["city"] == "Pune" for j in pune_data["jobs"])
+
+    fresher_resp = client.get("/live-jobs", params={"fresher_only": "true"})
+    assert fresher_resp.status_code == 200
+    assert fresher_resp.json()["count"] <= data["count"]
+    assert all(j.get("fresher_tier") is True for j in fresher_resp.json()["jobs"])
